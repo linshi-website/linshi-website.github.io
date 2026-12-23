@@ -38,30 +38,38 @@ public class PublicationsManager
 		
 		StringBuilder sb = new StringBuilder();
 		
-		sb.append("<html>" + "\n");
-		sb.append("  <head>" + "\n");
-		sb.append("    <link rel=\"stylesheet\" type=\"text/css\" href=\"css/main.css\">" + "\n");
-		sb.append("    <meta charset=\"UTF-8\">" + "\n");
-		sb.append("    <title>Li Li's Publications</title>" + "\n");
-		sb.append("  </head>" + "\n");
-		sb.append("  <body>" + "\n");
-		
-		
-		sb.append("    <nav>" + "\n");
-		sb.append("    <ul>" + "\n");
-		sb.append("      <li><a href=\"index.html\"><font size=\"4\">Home</font></a></li>" + "\n");
-		//sb.append("      <li><a href=\"news.html\"><font size=\"4\">News</font></a></li>" + "\n");
-		sb.append("      <li><a href=\"publications.html\"><font size=\"4\">Publications</font></a></li>" + "\n");
-		sb.append("      <li><a href=\"team.html\"><font size=\"4\">Team</font></a></li>" + "\n");
-		sb.append("      <li><a href=\"services.html\"><font size=\"4\">Services</font></a></li>" + "\n");
-		sb.append("      <li><a href=\"awards.html\"><font size=\"4\">Awards</font></a></li>" + "\n");
-		sb.append("      <li><a href=\"artefacts.html\"><font size=\"4\">Artefacts</font></a></li>" + "\n");
-		sb.append("    </ul>" + "\n");
-		sb.append("    </nav>" + "\n");
-		
-		
-		
-		for (int i = (year+1); i >= 2014; i--)
+		sb.append("<!DOCTYPE html>\n");
+		sb.append("<html lang=\"en\">\n");
+		sb.append("<head>\n");
+		sb.append("  <meta charset=\"UTF-8\">\n");
+		sb.append("  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
+		sb.append("  <title>Publications | Lin Shi</title>\n");
+		sb.append("  <link rel=\"stylesheet\" href=\"css/main.css\">\n");
+		sb.append("</head>\n");
+		sb.append("<body id=\"top\">\n");
+		sb.append("  <header>\n");
+		sb.append("    <div class=\"wrap bar\">\n");
+		sb.append("      <a class=\"brand\" href=\"index.html\" aria-label=\"Lin Shi – Home\">\n");
+		sb.append("        <img class=\"seal\" src=\"images/beihang.png\" width=\"207\" height=\"70\" alt=\"Beihang University\">\n");
+		sb.append("        <span>School of Software</span>\n");
+		sb.append("      </a>\n");
+		sb.append("      <nav aria-label=\"Main\">\n");
+		sb.append("        <a href=\"index.html\">Home</a>\n");
+		sb.append("        <a href=\"publications.html\" aria-current=\"page\">Publications</a>\n");
+		sb.append("        <a href=\"services.html\">Services</a>\n");
+		sb.append("        <a href=\"teach.html\">Teaching</a>\n");
+		sb.append("      </nav>\n");
+		sb.append("    </div>\n");
+		sb.append("  </header>\n");
+		sb.append("  <main class=\"wrap inner\" id=\"publications\">\n");
+		sb.append("    <h1>Publications</h1>\n");
+		sb.append("    <label class=\"filter\" hidden>\n");
+		sb.append("      <input type=\"search\" aria-label=\"Search publications\" placeholder=\"Search by title, author, venue or year\">\n");
+		sb.append("    </label>\n");
+		sb.append("    <p class=\"nothing\" role=\"status\" hidden>No matching publications.</p>\n");
+		sb.append("    <div class=\"archive\">\n");
+
+		for (int i = (year+1); i >= 2011; i--)
 		{
 			List<Publication> yearPublications = publications.get(i);
 			if (null == yearPublications || yearPublications.size() == 0)
@@ -70,8 +78,8 @@ public class PublicationsManager
 			}
 			
 			 
-			sb.append("    <p>" + "\n");
-			sb.append("      <h3>" + i + "</h3>" + "\n");
+			sb.append("      <section>" + "\n");
+			sb.append("      <h2>" + i + "</h2>" + "\n");
 			
 			sb.append("      <ul>" + "\n");
 			
@@ -81,7 +89,7 @@ public class PublicationsManager
 				
 				sb.append("        <li>" + "\n");
 				sb.append("          " + "[" + p.count + "]&nbsp;" + "\n");
-				sb.append("          " + p.authors.replace("Li Li", "<b>Li Li</b>") + ", " + p.title + ", " + p.venue + ", " + p.year + "\n");
+				sb.append("          " + p.authors.replace("Lin Shi", "<b>Lin Shi</b>") + ", " + p.title + ", " + p.venue + ", " + p.year + "\n");
 				sb.append("          " + "&nbsp;<a href=\"papers/" + p.id + ".pdf" + "\">[pdf]</a>" + "\n");
 				sb.append("          " + "&nbsp;<a href=\"bibs/" + p.id + ".html" + "\">[bib]</a>" + "\n");
 				
@@ -104,12 +112,19 @@ public class PublicationsManager
 			}
 			
 			sb.append("      </ul>" + "\n");
-			sb.append("    </p>" + "\n");
+			sb.append("      </section>" + "\n");
 		}
 		
-		sb.append("  </body>" + "\n");
-		sb.append("</html>" + "\n");
-		
+		sb.append("    </div>\n");
+		sb.append("  </main>\n");
+		sb.append("  <footer class=\"wrap\">\n");
+		sb.append("    <span>Lin Shi &nbsp;·&nbsp; Beihang University</span>\n");
+		sb.append("    <a href=\"#top\">Back to top</a>\n");
+		sb.append("  </footer>\n");
+		sb.append("  <script src=\"js/publications.js\"></script>\n");
+		sb.append("</body>\n");
+		sb.append("</html>\n");
+
 		System.out.println(sb.toString());
 		
 		try {
